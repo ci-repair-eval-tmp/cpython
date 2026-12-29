@@ -89,6 +89,7 @@ class TracerEmitter(Emitter):
             raise analysis_error("stack_pointer needs reloading before dispatch", tkn)
         storage.stack.flush(self.out)
         self.out.start_line()
+        assert isinstance(uop, Uop)
         if "specializing" in uop.annotations:
             self.emit("TRACING_SPECIALIZE_DISPATCH_SAME_OPARG")
         else:
