@@ -85,6 +85,7 @@ class TracerEmitter(Emitter):
         storage: Storage,
         inst: Instruction | None,
     ) -> bool:
+        assert isinstance(uop, Uop)
         if storage.spilled:
             raise analysis_error("stack_pointer needs reloading before dispatch", tkn)
         storage.stack.flush(self.out)
